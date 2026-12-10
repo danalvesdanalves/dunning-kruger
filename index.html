@@ -16,10 +16,16 @@
       position: relative;
       z-index: 6;
     }
+    #content {
+      padding: 48px 0 120px;
+    }
     #content img {
       display: block;
-      width: 100%;
+      /* Narrow centered column: ~26% of the screen on desktop, readable on phones */
+      width: clamp(300px, 26vw, 640px);
+      max-width: 88vw;
       height: auto;
+      margin: 0 auto;
       user-select: none;
       -webkit-user-drag: none;
     }
