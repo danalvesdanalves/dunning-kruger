@@ -83,17 +83,17 @@
       padding: 0;
       border: 0;
       border-radius: 50%;
-      background: rgba(0, 0, 0, 0.45);
-      color: #fff;
+      background: #FFFF00;
+      /* 2px stroke outside the circle */
+      box-shadow: 0 0 0 2px #3D3D3D;
+      color: #3D3D3D;
       cursor: pointer;
       display: grid;
       place-items: center;
       -webkit-tap-highlight-color: transparent;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       transition: background 0.2s;
     }
-    #sound:hover { background: rgba(0, 0, 0, 0.65); }
+    #sound:hover { background: #F0F000; }
     /* Real halftone canvas (WebGL). When it's running, the simple overlay is hidden. */
     #fx {
       position: fixed;
