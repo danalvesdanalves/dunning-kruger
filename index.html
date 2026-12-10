@@ -82,18 +82,18 @@
       height: 44px;
       padding: 0;
       border: 0;
-      border-radius: 50%;
-      background: #FFFF00;
-      /* 2px stroke outside the circle */
-      box-shadow: 0 0 0 2px #3D3D3D;
-      color: #3D3D3D;
+      background: none;
       cursor: pointer;
       display: grid;
       place-items: center;
       -webkit-tap-highlight-color: transparent;
-      transition: background 0.2s;
+      transition: transform 0.15s;
     }
-    #sound:hover { background: #F0F000; }
+    #sound:hover { transform: scale(1.08); }
+    /* Icon is 30px over a 24-unit box: 1 unit = 1.25px, so a 2px outside stroke = 1.6 units each side */
+    #sound svg { overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
+    #sound svg > g { fill: #3D3D3D; stroke: #3D3D3D; stroke-width: 5.2; }
+    #sound .icon-fill { fill: #FFFF00; stroke: #FFFF00; stroke-width: 2; }
     /* Real halftone canvas (WebGL). When it's running, the simple overlay is hidden. */
     #fx {
       position: fixed;
@@ -107,7 +107,7 @@
     }
     body.webgl #fx { display: block; }
     body.webgl #halftone { display: none; }
-    #sound svg { width: 22px; height: 22px; }
+    #sound svg { width: 30px; height: 30px; }
     #sound .on { display: none; }
     #sound.unmuted .on { display: block; }
     #sound.unmuted .off { display: none; }
@@ -121,13 +121,14 @@
     <img src="media/scroll.svg" alt="I know exactly what the Dunning-Kruger effect is." decoding="async">
   </main>
   <button id="sound" type="button" aria-label="Unmute">
-    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/>
-      <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    <!-- Each icon is drawn twice: a thicker dark copy behind (the 2px outside stroke) and the yellow icon on top -->
+    <svg class="off" viewBox="0 0 24 24" aria-hidden="true">
+      <g id="ico-off"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15" fill="none"/><line x1="17" y1="9" x2="23" y2="15" fill="none"/></g>
+      <use href="#ico-off" class="icon-fill"/>
     </svg>
-    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/>
-      <path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+    <svg class="on" viewBox="0 0 24 24" aria-hidden="true">
+      <g id="ico-on"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none"/><path d="M18.5 5.5a9 9 0 0 1 0 13" fill="none"/></g>
+      <use href="#ico-on" class="icon-fill"/>
     </svg>
   </button>
   <script>
