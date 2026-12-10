@@ -8,16 +8,27 @@
     html, body {
       margin: 0;
       width: 100%;
-      height: 100%;
       background: #000;
-      overflow: hidden;
+      overflow-x: hidden;
+    }
+    /* Long scrolling artwork on top of the fixed video */
+    #content {
+      position: relative;
+      z-index: 6;
+    }
+    #content img {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      -webkit-user-drag: none;
     }
     video {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100vh;
-      height: 100dvh;
+      height: 100lvh;
       object-fit: cover;
       display: block;
       pointer-events: none;
@@ -83,7 +94,7 @@
       inset: 0;
       width: 100vw;
       height: 100vh;
-      height: 100dvh;
+      height: 100lvh;
       z-index: 4;
       display: none;
       pointer-events: none;
@@ -100,6 +111,9 @@
   <video src="media/office-clip.mp4" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="halftone" aria-hidden="true"></div>
+  <main id="content">
+    <img src="media/scroll.svg" alt="I know exactly what the Dunning-Kruger effect is." decoding="async">
+  </main>
   <button id="sound" type="button" aria-label="Unmute">
     <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/>
