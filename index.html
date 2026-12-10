@@ -30,10 +30,45 @@
       display: none !important;
       -webkit-appearance: none;
     }
+    #sound {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      right: calc(16px + env(safe-area-inset-right));
+      z-index: 10;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      -webkit-tap-highlight-color: transparent;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition: background 0.2s;
+    }
+    #sound:hover { background: rgba(0, 0, 0, 0.65); }
+    #sound svg { width: 22px; height: 22px; }
+    #sound .on { display: none; }
+    #sound.unmuted .on { display: block; }
+    #sound.unmuted .off { display: none; }
   </style>
 </head>
 <body>
   <video src="media/office-clip.mp4" autoplay loop muted playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>
+  <button id="sound" type="button" aria-label="Unmute">
+    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/>
+      <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+    </svg>
+    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/>
+      <path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>
+    </svg>
+  </button>
   <script>
     // Nudge playback if the browser didn't autostart (e.g. iOS low-power mode).
     const v = document.querySelector('video');
@@ -41,6 +76,15 @@
     play();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) play(); });
     ['touchstart', 'click'].forEach(e => document.addEventListener(e, play, { once: true }));
+
+    const btn = document.getElementById('sound');
+    btn.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) v.volume = 1;
+      btn.classList.toggle('unmuted', !v.muted);
+      btn.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute');
+      play();
+    });
   </script>
 </body>
 </html>
